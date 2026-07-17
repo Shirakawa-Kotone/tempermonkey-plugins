@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Decoder Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+    h1 { color: #333; }
+    h2 { color: #555; margin-top: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); text-align: center; }
+    .card p { font-size: 12px; color: #666; word-break: break-all; margin: 8px 0 0; }
+    .card .expected { font-size: 11px; color: #999; margin-top: 2px; }
+    canvas, img { max-width: 100%; height: auto; border: 1px solid #eee; border-radius: 4px; display: block; margin: 0 auto; }
+    .note { background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+    .step { background: #e8f5e9; border: 1px solid #4caf50; border-radius: 6px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+    #dynamic-area { margin-top: 24px; padding: 16px; background: #e3f2fd; border-radius: 8px; }
+    #dynamic-container { margin-top:12px; display:flex; gap:16px; flex-wrap:wrap; }
+    #dynamic-canvas-container { margin-top:12px; display:flex; gap:16px; flex-wrap:wrap; }
+    button { padding: 8px 16px; background: #1976d2; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    button:hover { background: #1565c0; }
+    .btn-green { background: #388e3c; }
+    .btn-green:hover { background: #2e7d32; }
+  </style>
+</head>
+<body>
+  <h1>📷 QR Decoder — 功能测试页</h1>
+
+  <div class="note">
+    <strong>说明：</strong>启用 QR Decoder 油猴脚本后刷新此页面，每个二维码图片/canvas 下方应出现解码结果标签。<br>
+    所有二维码均在本地生成，无 CORS 问题。
+  </div>
+
+  <div class="step">
+    <strong>测试步骤：</strong><br>
+    1. 在 Tampermonkey 中安装 QR Decoder 脚本（已安装则跳过）<br>
+    2. 刷新本页面<br>
+    3. 每个二维码下方应出现半透明的解码结果标签 🔗 Open URL 或 📄 文本<br>
+    4. 点击标签可打开链接，点击 📋 可复制
+  </div>
+
+  <div id="status" style="padding: 8px 12px; background: #e8eaf6; border-radius: 4px; font-size: 13px; margin-bottom: 16px;">
+    ⏳ 正在加载二维码库...
+  </div>
+
+  <h2>&lt;img&gt; 元素测试（通过 data:URL）</h2>
+  <div class="grid" id="static-images"></div>
+
+  <h2>&lt;canvas&gt; 元素测试</h2>
+  <div class="grid" id="canvas-area"></div>
+
+  <div id="dynamic-area">
+    <h2>动态加载测试</h2>
+    <button id="addDynamicBtn">➕ 添加动态 &lt;img&gt;</button>
+    <div id="dynamic-container"></div>
+    <div style="margin-top:12px">
+      <button id="addDynamicCanvasBtn" class="btn-green">➕ 添加动态 &lt;canvas&gt;</button>
+      <div id="dynamic-canvas-container"></div>
+    </div>
+  </div>
+
+  <!-- QR Code generation via qrcode npm package (can use both Canvas and DataURL) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+
+  <script>
+    // ── helpers ────────────────────────────────────────────────────────────
+    var testData = [
+      { text: 'https://example.com', label: 'URL' },
+      { text: 'https://github.com/cozmo/jsQR', label: 'URL' },
+      { text: 'Hello World QR Code Test', label: 'Text' },
+      { text: '你好世界', label: '中文' },
+      { text: 'WIFI:S:MyWiFi;T:WPA;P:pass123;;', label: 'WiFi配置' },
+      { text: 'MATMSG:TO:test@example.com;SUB:Hello;BODY:QR test;;', label: '邮件' },
+    ];
+
+    var canvasTestData = [
+      { text: 'https://canvas-test.dev', label: 'URL' },
+      { text: 'Canvas 原生二维码', label: '中文' },
+    ];
+
+    function generateDataURL(text) {
+      // Use QRCode.toDataURL
+      return new Promise(function(resolve) {
+        try {
+          QRCode.toDataURL(text, { width: 160, margin: 1 }, function(err, url) {
+            resolve(err ? null : url);
+          });
+        } catch(e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function generateIntoCanvas(text, canvas) {
+      return new Promise(function(resolve) {
+        try {
+          QRCode.toCanvas(canvas, text, { width: 160, margin: 1 }, function(err) {
+            resolve(!err);
+          });
+        } catch(e) {
+          resolve(false);
+        }
+      });
+    }
+
+    // ── render ─────────────────────────────────────────────────────────────
+    var ready = false;
+
+    function renderAll() {
+      if (typeof QRCode === 'undefined') {
+        document.getElementById('status').textContent = '⏳ 等待二维码库加载...';
+        setTimeout(renderAll, 300);
+        return;
+      }
+      ready = true;
+      document.getElementById('status').innerHTML = '✅ 二维码库已加载，脚本激活后刷新页面即可测试';
+
+      var imgContainer = document.getElementById('static-images');
+      var canvasContainer = document.getElementById('canvas-area');
+
+      // IMG tests
+      testData.forEach(function(item) {
+        generateDataURL(item.text).then(function(url) {
+          if (!url) return;
+
+          var card = document.createElement('div');
+          card.className = 'card';
+
+          var img = document.createElement('img');
+          img.src = url;
+          img.alt = 'QR: ' + item.text;
+          img.width = 160;
+          img.height = 160;
+
+          var p = document.createElement('p');
+          p.textContent = item.text;
+
+          var exp = document.createElement('div');
+          exp.className = 'expected';
+          exp.textContent = '[' + item.label + '] data:URL image';
+
+          card.appendChild(img);
+          card.appendChild(p);
+          card.appendChild(exp);
+          imgContainer.appendChild(card);
+        });
+      });
+
+      // Canvas tests
+      canvasTestData.forEach(function(item) {
+        var card = document.createElement('div');
+        card.className = 'card';
+
+        var canvas = document.createElement('canvas');
+        canvas.width = 160;
+        canvas.height = 160;
+        canvas.id = 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+
+        generateIntoCanvas(item.text, canvas).then(function() {
+          var p = document.createElement('p');
+          p.textContent = item.text;
+
+          var exp = document.createElement('div');
+          exp.className = 'expected';
+          exp.textContent = '[' + item.label + '] native <canvas>';
+
+          card.insertBefore(p, null);
+          card.appendChild(exp);
+        });
+
+        card.appendChild(canvas);
+        canvasContainer.appendChild(card);
+      });
+    }
+
+    // ── dynamic ────────────────────────────────────────────────────────────
+    document.getElementById('addDynamicBtn').addEventListener('click', function() {
+      var container = document.getElementById('dynamic-container');
+      var texts = [
+        'https://dynamic-test.com/page?id=12345',
+        '动态加载的二维码内容',
+        'WIFI:S:Guest;T:WPA;P:hello;;'
+      ];
+      var idx = container.children.length % texts.length;
+      var text = texts[idx];
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.style.width = '180px';
+
+      generateDataURL(text).then(function(url) {
+        if (!url) return;
+        var img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Dynamic QR';
+        img.width = 160;
+        img.height = 160;
+        card.appendChild(img);
+
+        var p = document.createElement('p');
+        p.textContent = text;
+        card.appendChild(p);
+      });
+
+      container.appendChild(card);
+    });
+
+    document.getElementById('addDynamicCanvasBtn').addEventListener('click', function() {
+      var container = document.getElementById('dynamic-canvas-container');
+      var texts = [
+        'https://dynamically-added.org/path',
+        '动态 Canvas 测试内容'
+      ];
+      var idx = container.children.length % texts.length;
+      var text = texts[idx];
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.style.width = '180px';
+
+      var canvas = document.createElement('canvas');
+      canvas.width = 160;
+      canvas.height = 160;
+
+      generateIntoCanvas(text, canvas).then(function() {
+        var p = document.createElement('p');
+        p.textContent = text;
+        card.appendChild(p);
+      });
+
+      card.appendChild(canvas);
+      container.appendChild(card);
+    });
+
+    // ── init ───────────────────────────────────────────────────────────────
+    renderAll();
+  </script>
+</body>
+</html>
