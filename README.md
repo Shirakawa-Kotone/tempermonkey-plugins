@@ -19,9 +19,9 @@
 - **依赖**：jsQR（通过 CDN 自动加载）
 - **文件**：`qrDecoder/qr-decoder.user.js`
 
-### 3. smartedu.cn PDF 下载器
+### 3. 国家中小学教育平台电子课本下载
 
-在 `basic.smartedu.cn` 的 PDF 页面添加下载按钮，方便保存 PDF 文档。
+在国家中小学教育平台（basic.smartedu.cn）的电子课本页面添加下载按钮，一键保存 PDF 文档。
 
 - **匹配范围**：`basic.smartedu.cn/*`、`x-edu-pdfjs.ykt.eduyun.cn/*`
 - **文件**：`textbook/smartedu-download-pdf.user.js`
