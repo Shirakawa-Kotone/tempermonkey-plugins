@@ -1,0 +1,2001 @@
+@charset "UTF-8";
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: baseline;
+  background: transparent;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1.6;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  line-height: 1.15; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+[hidden] {
+  display: none;
+}
+
+/*************************************/
+.loader {
+  position: relative;
+  overflow: hidden;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  height: 100%;
+}
+.loader .loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 99;
+  font-size: 11px;
+  color: #fff;
+  transform: translateZ(0);
+}
+.loader .loading, .loader .loading:before, .loader .loading:after {
+  width: 1em;
+  height: 4em;
+  background: #fff;
+  animation: loadAn 1s infinite ease-in-out;
+}
+.loader .loading {
+  animation-delay: -0.16s;
+}
+.loader .loading:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1.5em;
+  animation-delay: -0.32s;
+}
+.loader .loading:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5em;
+}
+
+@keyframes loadAn {
+  0%, 80%, 100% {
+    box-shadow: 0 0;
+    height: 4em;
+  }
+  40% {
+    box-shadow: 0 -2em;
+    height: 5em;
+  }
+}
+.element {
+  animation-timing-function: ease;
+  animation-fill-mode: both;
+  animation-direction: normal;
+  position: absolute;
+  height: auto;
+  z-index: 5;
+}
+
+.page-WH {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-W {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.page-H {
+  height: 100%;
+}
+
+.an-position {
+  position: absolute;
+  z-index: 3;
+}
+
+.base-an {
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-direction: normal;
+  opacity: 0;
+}
+
+/********************************************/
+.loader {
+  background-color: #4FBAC5;
+}
+
+.page-container {
+  display: none;
+  width: 7.5rem;
+}
+
+.page-item {
+  position: relative;
+  display: none;
+  width: 7.5rem;
+  background-color: #4FBAC5;
+  font-family: "思源黑体";
+}
+
+.page-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  margin-left: -3.75rem;
+  margin-top: -6.03rem;
+  width: 7.5rem;
+  height: 12.06rem;
+  color: #323E49;
+}
+
+.btn-base {
+  position: absolute;
+  bottom: 0.25rem;
+  z-index: 99;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 2.2rem;
+  height: 0.88rem;
+  color: #323E49;
+}
+
+.btn-prev-start,
+.btn-prev {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url(../images/icon-btn-prev.png);
+  left: 0.7rem;
+}
+
+.btn-ce,
+.btn-next-end,
+.btn-next {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url(../images/icon-btn-next.png);
+  right: 0.7rem;
+}
+
+.btn-ex {
+  bottom: -99.99rem;
+  opacity: 1;
+}
+
+.btn-start {
+  bottom: 0.6rem;
+  left: 2.62rem;
+  z-index: 27;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 2.26rem;
+  height: 1.09rem;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url(../images/icon-btn-start.png);
+  opacity: 0;
+}
+
+.txt-color {
+  color: #F49090;
+}
+
+.txt-bold {
+  font-size: 0.32rem;
+  font-weight: bold;
+}
+
+.page-active {
+  display: block;
+}
+
+/************************************/
+.icon-audio {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  z-index: 99;
+  display: none;
+  box-sizing: border-box;
+  border-radius: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.icon-audio-play {
+  animation: AnAudio 6s linear both infinite;
+}
+.icon-audio-close {
+  display: inline-block;
+}
+.icon-audio-pause {
+  top: 0.3rem;
+  right: 0.3rem;
+  border-radius: 50%;
+  border: 1px solid #000;
+  padding: 0.05rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  animation: AnAudioPlay 3s linear both infinite;
+}
+
+@keyframes AnAudio {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(720deg);
+  }
+}
+@keyframes AnAudioPlay {
+  0% {
+    transform: scale(0.9, 0.9);
+  }
+  50% {
+    transform: scale(1.1, 1.1);
+  }
+  100% {
+    transform: scale(0.9, 0.9);
+  }
+}
+.page-active .p01001 {
+  bottom: 0;
+  left: -0.25rem;
+  z-index: 2;
+  width: 8rem;
+  height: 5.36rem;
+}
+
+.page-active .p0101 {
+  top: 1.4rem;
+  left: 1.23rem;
+  width: 5.04rem;
+  height: 0.22rem;
+  animation-name: bounce-top;
+  animation-duration: 0.4s;
+}
+
+.page-active .p0102 {
+  top: 2.04rem;
+  left: 1.71rem;
+  width: 4.08rem;
+  height: 0.65rem;
+  animation-name: shake-horizontal;
+  animation-duration: 0.4s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p0103 {
+  top: 2.78rem;
+  left: 0.915rem;
+  width: 5.67rem;
+  height: 1.07rem;
+  animation-name: scale-in-ver-top;
+  animation-duration: 0.5s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p0104 {
+  top: 4.05rem;
+  left: 1.55rem;
+  width: 1.49rem;
+  height: 1.41rem;
+  animation-name: shake-br;
+  animation-duration: 0.3s;
+  animation-delay: 1.4s;
+}
+
+.page-active .p0105 {
+  top: 3.25rem;
+  left: 0.235rem;
+  width: 7.97rem;
+  height: 7.97rem;
+  animation-name: rotate-center;
+  animation-duration: 0.3s;
+}
+
+.page-active .p0106 {
+  top: 3.61rem;
+  left: 0.8rem;
+  width: 5.56rem;
+  height: 5.53rem;
+  animation-name: An0109;
+  animation-duration: 1.2s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p0107 {
+  top: 8.15rem;
+  left: 1.35rem;
+  width: 5.38rem;
+  height: 1.2rem;
+  animation-name: An0109;
+  animation-duration: 1.3s;
+  animation-delay: 0.2s;
+}
+
+.page-active .p0108 {
+  top: 5.05rem;
+  left: 0.9rem;
+  width: 1.23rem;
+  height: 0.57rem;
+  animation-name: An0108;
+  animation-duration: 1s;
+  animation-delay: 0.2s;
+}
+
+.page-active .p0109 {
+  top: 4.72rem;
+  left: 5.6rem;
+  width: 1.02rem;
+  height: 0.44rem;
+  animation-name: An0109;
+  animation-duration: 1s;
+  animation-delay: 0.1s;
+}
+
+.page-active .p0110 {
+  top: 6.52rem;
+  left: 5.8rem;
+  width: 0.78rem;
+  height: 0.39rem;
+  animation-name: An0109;
+  animation-duration: 1s;
+  animation-delay: 0.5s;
+}
+
+.page-active .p0111 {
+  top: 9.5rem;
+  left: 2.3rem;
+  width: 2.93rem;
+  height: 0.54rem;
+  animation-name: fade-in;
+  animation-duration: 0.5s;
+  animation-delay: 1s;
+}
+
+.page-active .btn-start {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.2s;
+  animation-delay: 2s;
+}
+
+@keyframes An0108 {
+  0% {
+    transform: translateX(-1rem);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes An0109 {
+  0% {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.icon-bottom {
+  bottom: 0;
+  left: -0.25rem;
+  width: 8rem;
+  height: 4.11rem;
+}
+
+.p02001 {
+  top: 4.3rem;
+  left: 0.35rem;
+  width: 1.23rem;
+  height: 0.57rem;
+  opacity: 0.4;
+}
+
+.p02002 {
+  top: 2.7rem;
+  left: 6.6rem;
+  width: 1.02rem;
+  height: 0.44rem;
+}
+
+.p02003 {
+  top: 6.5rem;
+  left: 6.15rem;
+  width: 0.78rem;
+  height: 0.39rem;
+}
+
+.p2-bg {
+  top: 1.45rem;
+  left: 0.85rem;
+  width: 5.8rem;
+  height: 8rem;
+  animation-name: scale-in-ver-center;
+  animation-duration: 0.3s;
+}
+
+.p2-content {
+  left: 1.4rem;
+  box-sizing: border-box;
+  border-radius: 0.1rem;
+  width: 4.7rem;
+  background-color: #F4D39F;
+}
+
+.page-active .p0201 {
+  top: 2.14rem;
+  left: 1.45rem;
+  width: 4.64rem;
+  height: 5.98rem;
+  animation-name: tilt-in-fwd-tl;
+  animation-duration: 0.4s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p0202 {
+  top: 2.36rem;
+  left: 1.64rem;
+  width: 4.34rem;
+  height: 1.08rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.5s;
+  animation-delay: 0.7s;
+}
+
+.page-active .p0203 {
+  top: 3.74rem;
+  left: 1.74rem;
+  width: 0.85rem;
+  height: 1.09rem;
+  animation-name: tracking-in-expand-fwd;
+  animation-duration: 0.5s;
+  animation-delay: 1.3s;
+}
+
+.page-active .p0204 {
+  top: 4.52rem;
+  left: 1.74rem;
+  width: 4.21rem;
+  height: 2.47rem;
+  animation-name: bounce-in-left;
+  animation-duration: 0.5s;
+  animation-delay: 1.6s;
+}
+
+.page-active .p0205 {
+  top: 6.41rem;
+  left: 3.67rem;
+  width: 2.12rem;
+  height: 1.71rem;
+  animation-name: shake-vertical;
+  animation-duration: 0.5s;
+  animation-delay: 2.1s;
+}
+
+.page-0 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.2s;
+  animation-delay: 2.7s;
+}
+
+.page-active .p0301 {
+  top: 2.2rem;
+  min-height: 4.4rem;
+  animation-name: tilt-in-left-2;
+  animation-duration: 0.4s;
+}
+
+.page-active .p0302 {
+  top: 0.33rem;
+  left: 0.22rem;
+  width: 0.88rem;
+  height: 0.89rem;
+  animation-name: shake-bl;
+  animation-duration: 0.3s;
+  animation-delay: 0.4s;
+}
+
+.page-active .p0303 {
+  top: 0.42rem;
+  left: 1.3rem;
+  z-index: 9;
+  width: 3.02rem;
+  height: 0.73rem;
+  animation-name: fade-in;
+  animation-duration: 0.3s;
+  animation-delay: 0.7s;
+}
+
+.page-active .p0304 {
+  top: 0;
+  right: 0;
+  z-index: 7;
+  width: 4.64rem;
+  height: 4.4rem;
+  animation-name: scale-in-tr;
+  animation-duration: 0.3s;
+  animation-delay: 1s;
+}
+
+.page-active .p0305 {
+  top: 1.4rem;
+  left: 0;
+  width: 4.64rem;
+  height: 2.99rem;
+  animation-name: fade-in;
+  animation-duration: 0.3s;
+  animation-delay: 1.3s;
+}
+
+.page-active .p0306 {
+  top: 1.7rem;
+  left: 2.9rem;
+  z-index: 11;
+  width: 1.45rem;
+  height: 0.39rem;
+  animation-name: wobble-ver-left;
+  animation-duration: 0.3s;
+  animation-delay: 1.6s;
+}
+
+.page-active .p0310 {
+  top: 6.75rem;
+  min-height: 1.6rem;
+  animation-name: tilt-in-right-2;
+  animation-duration: 0.4s;
+  animation-delay: 1.8s;
+}
+
+.page-active .p0311 {
+  top: 0.12rem;
+  left: 1.31rem;
+  width: 2.08rem;
+  height: 0.29rem;
+  animation-name: scale-in-ver-top;
+  animation-duration: 0.3s;
+  animation-delay: 2.2s;
+}
+
+.page-active .p0312 {
+  top: 0.55rem;
+  left: 0.4rem;
+  width: 0.88rem;
+  height: 0.89rem;
+  animation-name: bounce-left;
+  animation-duration: 0.5s;
+  animation-delay: 2.6s;
+}
+
+.page-active .p0313 {
+  top: 0.55rem;
+  left: 1.4rem;
+  width: 0.88rem;
+  height: 0.89rem;
+  animation-name: bounce-left;
+  animation-duration: 0.5s;
+  animation-delay: 2.3s;
+}
+
+.page-active .p0314 {
+  top: 0.55rem;
+  left: 2.4rem;
+  width: 0.85rem;
+  height: 0.89rem;
+  animation-name: bounce-right;
+  animation-duration: 0.5s;
+  animation-delay: 2.3s;
+}
+
+.page-active .p0315 {
+  top: 0.55rem;
+  left: 3.4rem;
+  width: 0.85rem;
+  height: 0.89rem;
+  animation-name: bounce-right;
+  animation-duration: 0.5s;
+  animation-delay: 2.6s;
+}
+
+.page-1 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 3.1s;
+}
+
+.p4-bg {
+  top: 0.9rem;
+  left: 0.83rem;
+  width: 6.12rem;
+  height: 8.65rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.3s;
+}
+
+.p6-bg {
+  top: 0.9rem;
+  left: 0.83rem;
+  width: 6.12rem;
+  height: 8.98rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.3s;
+}
+
+.icon-title {
+  top: 1.8rem;
+  left: 1.18rem;
+  width: 5.14rem;
+  height: 2.24rem;
+}
+
+.icon-back {
+  top: 4.9rem;
+  left: 1.385rem;
+  width: 4.73rem;
+  height: 3.56rem;
+}
+.icon-back-title {
+  top: 5rem;
+  left: 1.45rem;
+  width: 1.22rem;
+  height: 0.32rem;
+}
+
+.icon-jing {
+  top: 7.4rem;
+  left: 1.94rem;
+  width: 0.27rem;
+  height: 0.27rem;
+}
+
+.p4-content {
+  top: 1.8rem;
+  left: 1.18rem;
+  box-sizing: border-box;
+  padding: 0.56rem 0.57rem 0;
+  width: 5.14rem;
+  min-height: 1rem;
+  font-size: 0.3rem;
+  line-height: 0.36rem;
+}
+
+.p4-txt {
+  top: 7.4rem;
+  left: 1.75rem;
+  box-sizing: border-box;
+  width: 4rem;
+  min-height: 1rem;
+  font-size: 0.28rem;
+  line-height: 0.3rem;
+  text-indent: 2em;
+}
+
+.page-active .p0401 {
+  top: 4.03rem;
+  left: 3.4rem;
+  z-index: 9;
+  width: 1.08rem;
+  height: 1.26rem;
+  animation-name: tracking-in-expand-fwd;
+  animation-duration: 0.3s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p0402 {
+  top: 4.6rem;
+  left: 4.6rem;
+  width: 0.34rem;
+  height: 0.26rem;
+  animation-name: scale-in-bl;
+  animation-duration: 0.3s;
+  animation-delay: 0.5s;
+}
+
+.page-active .p0403 {
+  top: 4.28rem;
+  left: 5rem;
+  width: 0.46rem;
+  height: 0.36rem;
+  animation-name: scale-in-bl;
+  animation-duration: 0.3s;
+  animation-delay: 0.7s;
+}
+
+.page-active .p0404 {
+  top: 3.87rem;
+  left: 5.35rem;
+  width: 0.64rem;
+  height: 0.5rem;
+  animation-name: scale-in-bl;
+  animation-duration: 0.3s;
+  animation-delay: 0.9s;
+}
+
+.page-active .p0405 {
+  animation-name: scale-in-hor-right;
+  animation-duration: 0.4s;
+  animation-delay: 1.1s;
+}
+
+.page-active .p0410 {
+  top: 2.31rem;
+  left: 1.65rem;
+  width: 4.2rem;
+  height: 1.11rem;
+  animation-name: bounce-in-fwd;
+  animation-duration: 0.4s;
+  animation-delay: 1.4s;
+}
+
+.page-active .p0415 {
+  top: 4.8rem;
+  left: 1.5rem;
+  width: 4.73rem;
+  height: 3.92rem;
+  animation-name: scale-in-ver-top;
+  animation-duration: 0.4s;
+  animation-delay: 1.6s;
+}
+
+.page-active .p0416 {
+  animation-name: bounce-top;
+  animation-duration: 0.4s;
+  animation-delay: 2s;
+}
+
+.page-active .p0417 {
+  top: 5.45rem;
+  left: 1.62rem;
+  width: 4.26rem;
+  height: 1.3rem;
+  animation-name: fade-in;
+  animation-duration: 0.4s;
+  animation-delay: 2.3s;
+}
+
+.page-active .p0420 {
+  top: 7.25rem;
+  left: 1.64rem;
+  width: 4.3rem;
+  height: 1.15rem;
+  animation-name: bounce-in-right;
+  animation-duration: 0.5s;
+  animation-delay: 2.7s;
+}
+
+.page-2 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 3.2s;
+}
+
+.page-active .p0501 {
+  top: 3.45rem;
+  left: 4.05rem;
+  z-index: 9;
+  width: 1.44rem;
+  height: 1.82rem;
+  animation-name: tilt-in-right-1;
+  animation-duration: 0.6s;
+}
+
+.page-active .p0502 {
+  top: 4.61rem;
+  left: 3.58rem;
+  width: 0.34rem;
+  height: 0.26rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p0503 {
+  top: 4.55rem;
+  left: 3rem;
+  width: 0.46rem;
+  height: 0.36rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 0.8s;
+}
+
+.page-active .p0504 {
+  top: 4rem;
+  left: 2.48rem;
+  width: 0.64rem;
+  height: 0.5rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 1s;
+}
+
+.page-active .p0505 {
+  animation-name: scale-in-hor-left;
+  animation-duration: 0.3s;
+  animation-delay: 1.2s;
+}
+
+.page-active .p0510 {
+  top: 2.39rem;
+  left: 1.86rem;
+  width: 3.85rem;
+  height: 0.72rem;
+  animation-name: bounce-top;
+  animation-duration: 0.4s;
+  animation-delay: 1.4s;
+}
+
+.page-active .p0515 {
+  top: 4.8rem;
+  left: 1.5rem;
+  width: 4.73rem;
+  height: 3.92rem;
+  animation-name: scale-in-ver-top;
+  animation-duration: 0.4s;
+  animation-delay: 1.6s;
+}
+
+.page-active .p0516 {
+  top: 4.86rem;
+  left: 1.56rem;
+  z-index: 9;
+  animation-name: bounce-left;
+  animation-duration: 0.4s;
+  animation-delay: 2s;
+}
+
+.page-active .p0517 {
+  top: 4.86rem;
+  left: 1.63rem;
+  width: 4.51rem;
+  height: 2.12rem;
+  animation-name: scale-in-tl;
+  animation-duration: 0.4s;
+  animation-delay: 2.4s;
+}
+
+.page-active .p0520 {
+  top: 7.22rem;
+  left: 1.81rem;
+  width: 4.02rem;
+  height: 1.14rem;
+  animation-name: bounce-in-right;
+  animation-duration: 0.5s;
+  animation-delay: 2.8s;
+}
+
+.page-3 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 3.3s;
+}
+
+.page-active .p0601 {
+  top: 3.3rem;
+  left: 4.05rem;
+  z-index: 9;
+  width: 1.31rem;
+  height: 1.93rem;
+  animation-name: bounce-top;
+  animation-duration: 0.3s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p0602 {
+  top: 4.61rem;
+  left: 3.58rem;
+  width: 0.34rem;
+  height: 0.26rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p0603 {
+  top: 4.55rem;
+  left: 3rem;
+  width: 0.46rem;
+  height: 0.36rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 0.8s;
+}
+
+.page-active .p0604 {
+  top: 4rem;
+  left: 2.48rem;
+  width: 0.64rem;
+  height: 0.5rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 1s;
+}
+
+.page-active .p0605 {
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.3s;
+  animation-delay: 1.2s;
+}
+
+.page-active .p0610 {
+  top: 2.45rem;
+  left: 1.85rem;
+  width: 3.85rem;
+  height: 0.71rem;
+  animation-name: bounce-left;
+  animation-duration: 0.4s;
+  animation-delay: 1.4s;
+}
+
+.page-active .p0615 {
+  top: 4.9rem;
+  left: 1.38rem;
+  width: 4.73rem;
+  height: 4.1rem;
+  animation-name: scale-in-ver-top;
+  animation-duration: 0.4s;
+  animation-delay: 1.6s;
+}
+
+.page-active .p0616 {
+  animation-name: bounce-top;
+  animation-duration: 0.4s;
+  animation-delay: 2s;
+}
+
+.page-active .p0617 {
+  top: 5.35rem;
+  left: 1.545rem;
+  width: 4.41rem;
+  height: 1.92rem;
+  animation-name: tilt-in-left-1;
+  animation-duration: 0.4s;
+  animation-delay: 2.3s;
+}
+
+.page-active .p0620 {
+  top: 7.54rem;
+  left: 1.72rem;
+  width: 4.02rem;
+  height: 1.14rem;
+  animation-name: bounce-in-right;
+  animation-duration: 0.5s;
+  animation-delay: 2.8s;
+}
+
+.page-4 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 3.3s;
+}
+
+.page-active .p0701 {
+  top: 3.8rem;
+  left: 4.05rem;
+  z-index: 9;
+  width: 1.33rem;
+  height: 1.8rem;
+  animation-name: slide-in-fwd-right;
+  animation-duration: 0.6s;
+}
+
+.page-active .p0702 {
+  top: 4.61rem;
+  left: 3.58rem;
+  width: 0.34rem;
+  height: 0.26rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p0703 {
+  top: 4.55rem;
+  left: 3rem;
+  width: 0.46rem;
+  height: 0.36rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 0.8s;
+}
+
+.page-active .p0704 {
+  top: 4rem;
+  left: 2.48rem;
+  width: 0.64rem;
+  height: 0.5rem;
+  animation-name: scale-in-br;
+  animation-duration: 0.3s;
+  animation-delay: 1s;
+}
+
+.page-active .p0705 {
+  top: 1.65rem;
+  width: 5.14rem;
+  height: 2.63rem;
+  animation-name: scale-in-ver-center;
+  animation-duration: 0.3s;
+  animation-delay: 1.2s;
+}
+
+.page-active .p0710 {
+  top: 2.25rem;
+  left: 1.6rem;
+  width: 4.28rem;
+  height: 1.44rem;
+  animation-name: bounce-in-top;
+  animation-duration: 0.5s;
+  animation-delay: 1.3s;
+}
+
+.page-active .p0715 {
+  top: 5.5rem;
+  height: 3.06rem;
+  animation-name: scale-in-ver-top;
+  animation-duration: 0.4s;
+  animation-delay: 1.6s;
+}
+
+.page-active .p0716 {
+  top: 5.6rem;
+  animation-name: bounce-top;
+  animation-duration: 0.4s;
+  animation-delay: 2s;
+}
+
+.page-active .p0717 {
+  top: 5.95rem;
+  left: 1.49rem;
+  width: 4.52rem;
+  height: 1.58rem;
+  animation-name: scale-in-left;
+  animation-duration: 0.3s;
+  animation-delay: 2.3s;
+}
+
+.page-active .p0720 {
+  top: 7.68rem;
+  left: 1.76rem;
+  width: 3.93rem;
+  height: 0.71rem;
+  animation-name: bounce-in-right;
+  animation-duration: 0.5s;
+  animation-delay: 2.6s;
+}
+
+.page-5 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 2.5s;
+}
+
+.page-11 .p6-bg {
+  left: 0.9rem;
+}
+
+.page-active .p01101 {
+  top: 3.35rem;
+  left: 3.92rem;
+  width: 1.72rem;
+  height: 1.91rem;
+  animation: fade-in-top 0.5s both 0.2s;
+}
+
+.page-active .p01102 {
+  top: 1.64rem;
+  left: 1.35rem;
+  width: 5.14rem;
+  height: 3.14rem;
+  animation: scale-up-bottom 0.4s both 0.6s;
+}
+
+.page-active .p01103 {
+  top: 2.11rem;
+  left: 1.81rem;
+  width: 4.1rem;
+  height: 1.43rem;
+  animation: fade-in-fwd 0.5s both 1s;
+}
+
+.page-active .p01104 {
+  top: 4.8rem;
+  left: 1.5rem;
+  width: 4.73rem;
+  height: 4.4rem;
+  animation: fade-in 0.5s both 2s;
+}
+
+.page-active .p01105 {
+  top: 4.86rem;
+  left: 1.54rem;
+  width: 1.22rem;
+  height: 0.45rem;
+  animation: scale-up-center 0.5s both 2.3s;
+}
+
+.page-active .p01106 {
+  top: 5.28rem;
+  left: 1.66rem;
+  width: 4.4rem;
+  height: 1.93rem;
+  animation: fade-in 0.6s both 2.7s;
+}
+
+.page-active .p01107 {
+  top: 7.44rem;
+  left: 1.82rem;
+  width: 4.04rem;
+  height: 1.85rem;
+  animation: fade-in 0.6s both 3.3s;
+}
+
+.page-11 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 4s;
+}
+
+.p8-content {
+  top: 2.3rem;
+  left: 1.4rem;
+  box-sizing: border-box;
+  border-radius: 0.1rem;
+  width: 4.7rem;
+  height: 6rem;
+  background-color: #F4D39F;
+  animation-name: tilt-in-fwd-tl;
+  animation-duration: 0.3s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p0801 {
+  top: 0.33rem;
+  left: 0.25rem;
+  width: 4.21rem;
+  height: 1.63rem;
+  animation-name: scale-in-bl;
+  animation-duration: 0.3s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p0802 {
+  top: 2rem;
+  left: 0.15rem;
+  width: 2.08rem;
+  height: 2.74rem;
+  animation-name: rotate-in-2-cw;
+  animation-duration: 0.3s;
+  animation-delay: 0.9s;
+}
+
+.page-active .p0803 {
+  bottom: 0;
+  left: 0;
+  z-index: 7;
+  width: 2.32rem;
+  height: 2.32rem;
+  animation-name: fade-in;
+  animation-duration: 0.1s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p0804 {
+  top: 1.85rem;
+  left: 1.75rem;
+  width: 2.7rem;
+  height: 2.54rem;
+  animation-name: bounce-right;
+  animation-duration: 0.4s;
+  animation-delay: 1.1s;
+}
+
+.page-active .p0805 {
+  top: 4.7rem;
+  left: 1.96rem;
+  z-index: 17;
+  width: 0.66rem;
+  height: 1.31rem;
+  animation-name: An0813;
+  animation-duration: 0.6s;
+  animation-delay: 1.2s;
+}
+
+@keyframes An0813 {
+  0% {
+    transform: translateX(1.5rem);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.page-active .p0806 {
+  top: 4.67rem;
+  left: 2.78rem;
+  z-index: 11;
+  width: 0.66rem;
+  height: 1.32rem;
+  animation-name: An0813;
+  animation-duration: 0.6s;
+  animation-delay: 1.4s;
+}
+
+.page-active .p0807 {
+  top: 4.62rem;
+  left: 3.63rem;
+  width: 0.69rem;
+  height: 1.38rem;
+  animation-name: An0813;
+  animation-duration: 0.6s;
+  animation-delay: 1.6s;
+}
+
+.page-6 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 2.2s;
+}
+
+.p9-content {
+  top: 2.2rem;
+  left: 1.4rem;
+  box-sizing: border-box;
+  border-radius: 0.1rem;
+  padding: 0.15rem;
+  width: 4.7rem;
+  height: 6.1rem;
+  font-size: 0.28rem;
+  line-height: 0.3rem;
+  background-color: #F4D39F;
+}
+.p9-content-title {
+  box-sizing: border-box;
+  border-radius: 0.08rem;
+  margin-bottom: 0.2rem;
+  width: 3rem;
+  height: 0.4rem;
+  line-height: 0.4rem;
+  text-align: center;
+  background-color: #D13939;
+  color: #fff;
+}
+.p9-content-h {
+  box-sizing: border-box;
+  margin-bottom: 0.1rem;
+  font-size: 0.3rem;
+  line-height: 0.36rem;
+}
+.p9-content-txt {
+  box-sizing: border-box;
+  padding: 0.08rem 0.2rem;
+  border-radius: 0.08rem;
+  background-color: #F7E0BC;
+  color: #595757;
+}
+.p9-content-b {
+  box-sizing: border-box;
+  margin-top: 0.15rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 0.02rem dashed #e09950;
+}
+.p9-content .p9-content-c {
+  width: 0.2rem;
+  height: 0.2rem;
+  display: inline-block;
+  background-color: #EA5514;
+  margin: 0 0.1rem;
+}
+.p9-content .p9-content-d {
+  width: 0.2rem;
+  height: 0.2rem;
+  display: inline-block;
+  background-color: #F39800;
+  margin: 0 0.1rem;
+}
+.p9-content .p9-content-e {
+  width: 0.2rem;
+  height: 0.2rem;
+  display: inline-block;
+  background-color: #8FC31F;
+  margin: 0 0.1rem;
+}
+
+.page-active .p0901 {
+  animation-name: rotate-in-2-br-cw;
+  animation-duration: 0.3s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p0902 {
+  animation-name: shake-horizontal;
+  animation-duration: 0.4s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p0903 {
+  animation-name: scale-in-hor-left;
+  animation-duration: 0.4s;
+  animation-delay: 1s;
+}
+
+.page-active .p0904 {
+  animation-name: scale-in-ver-top;
+  animation-duration: 0.4s;
+  animation-delay: 1.4s;
+}
+
+.page-active .p0905 {
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.2s;
+  animation-delay: 1.7s;
+}
+
+.page-active .p0906 {
+  animation-name: bounce-left;
+  animation-duration: 0.4s;
+  animation-delay: 1.9s;
+}
+
+.page-active .p0907 {
+  animation-name: scale-in-hor-left;
+  animation-duration: 0.4s;
+  animation-delay: 2.3s;
+}
+
+.page-active .p0908 {
+  animation-name: puff-in-center;
+  animation-duration: 0.2s;
+  animation-delay: 2.6s;
+}
+
+.page-active .p0909 {
+  animation-name: scale-in-left;
+  animation-duration: 0.4s;
+  animation-delay: 2.8s;
+}
+
+.page-active .p0910 {
+  animation-name: scale-in-br;
+  animation-duration: 0.4s;
+  animation-delay: 3.2s;
+}
+
+.page-7 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 3.6s;
+}
+
+.p10-bg {
+  top: 1.4rem;
+  left: 0.86rem;
+  box-sizing: border-box;
+  width: 5.78rem;
+  height: 7.56rem;
+  animation-name: scale-in-ver-center;
+  animation-duration: 0.3s;
+}
+
+.p10-content {
+  top: 2.65rem;
+  left: 1.425rem;
+  box-sizing: border-box;
+  border-radius: 0.1rem;
+  width: 4.65rem;
+  height: 5.17rem;
+  background-color: #F4D39F;
+  animation-name: rotate-in-2-tl-ccw;
+  animation-duration: 0.3s;
+  animation-delay: 0.3s;
+}
+
+.page-active .p1001 {
+  top: 0.25rem;
+  left: 0.35rem;
+  width: 4.04rem;
+  height: 1.14rem;
+  animation-name: bounce-in-left;
+  animation-duration: 0.5s;
+  animation-delay: 0.5s;
+}
+
+.page-active .p1002 {
+  top: 0.85rem;
+  left: 3.27rem;
+  width: 0.62rem;
+  height: 0.63rem;
+  animation-name: shake-bl;
+  animation-duration: 0.4s;
+  animation-delay: 0.9s;
+}
+
+.page-active .p1003 {
+  top: 1.5rem;
+  left: 0.33rem;
+  width: 3.19rem;
+  height: 1.18rem;
+  animation-name: bounce-in-right;
+  animation-duration: 0.5s;
+  animation-delay: 1.1s;
+}
+
+.page-active .p1004 {
+  top: 2.75rem;
+  left: 0.2rem;
+  width: 4.27rem;
+  height: 2.15rem;
+  animation-name: An0813;
+  animation-duration: 0.5s;
+  animation-delay: 1.3s;
+}
+
+.page-active .p1005 {
+  top: 2.6rem;
+  left: 2.73rem;
+  z-index: 7;
+  width: 1.78rem;
+  height: 1.4rem;
+  animation-name: scale-in-bl;
+  animation-duration: 0.3s;
+  animation-delay: 1.8s;
+}
+
+.page-8 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 2.1s;
+}
+
+.p11-border {
+  left: 1.35rem;
+  width: 4.8rem;
+  height: 0rem;
+  border-bottom: 0.03rem solid #27303F;
+}
+.p11-border-ex {
+  border-bottom: 0.02rem dashed #e09950;
+}
+
+.page-active .p1101 {
+  top: 2.05rem;
+  left: 1.735rem;
+  width: 4rem;
+  height: 0.57rem;
+  animation-name: bounce-in-top;
+  animation-duration: 0.5s;
+}
+
+.page-active .p1102 {
+  top: 3.25rem;
+  left: 1.5rem;
+  width: 2.43rem;
+  height: 1.89rem;
+  animation-name: tilt-in-left-1;
+  animation-duration: 0.5s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p1103 {
+  top: 3.43rem;
+  left: 4.3rem;
+  width: 1.69rem;
+  height: 1.68rem;
+  animation-name: tilt-in-right-1;
+  animation-duration: 0.5s;
+  animation-delay: 0.9s;
+}
+
+.page-active .p1104 {
+  top: 6.2rem;
+  left: 1.3rem;
+  width: 1.85rem;
+  height: 1.79rem;
+  animation-name: tilt-in-left-2;
+  animation-duration: 0.5s;
+  animation-delay: 1.5s;
+}
+
+.page-active .p1105 {
+  top: 6rem;
+  left: 3.47rem;
+  width: 2.74rem;
+  height: 2.29rem;
+  animation-name: tilt-in-right-2;
+  animation-duration: 0.5s;
+  animation-delay: 1.8s;
+}
+
+.page-active .p1111 {
+  top: 2.87rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.2s;
+  animation-delay: 0.4s;
+}
+
+.page-active .p1112 {
+  top: 5.65rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.2s;
+  animation-delay: 1.3s;
+}
+
+.page-9 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 2.3s;
+}
+
+.p5-bg {
+  top: 0.9rem;
+  left: 0.69rem;
+  width: 6.12rem;
+  height: 8.75rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.3s;
+}
+
+.page-active .p1201 {
+  top: 2.05rem;
+  left: 1.735rem;
+  width: 4rem;
+  height: 0.57rem;
+  animation-name: shake-horizontal;
+  animation-duration: 0.5s;
+}
+
+.page-active .p1202 {
+  top: 3.3rem;
+  left: 1.62rem;
+  width: 2.09rem;
+  height: 0.98rem;
+  animation-name: fade-in-left;
+  animation-duration: 0.4s;
+  animation-delay: 0.6s;
+}
+
+.page-active .p1203 {
+  top: 3.05rem;
+  left: 4.58rem;
+  width: 1.1rem;
+  height: 1.23rem;
+  animation-name: slit-in-diagonal-1;
+  animation-duration: 0.4s;
+  animation-delay: 0.8s;
+}
+
+.page-active .p1204 {
+  top: 4.6rem;
+  left: 1.82rem;
+  width: 1.18rem;
+  height: 1.44rem;
+  animation-name: bounce-right;
+  animation-duration: 0.5s;
+  animation-delay: 1.3s;
+}
+
+.page-active .p1205 {
+  top: 4.63rem;
+  left: 3.6rem;
+  width: 2.43rem;
+  height: 1.49rem;
+  animation-name: fade-in-left;
+  animation-duration: 0.4s;
+  animation-delay: 1.6s;
+}
+
+.page-active .p1206 {
+  top: 6.56rem;
+  left: 1.43rem;
+  width: 2.57rem;
+  height: 2.29rem;
+  animation-name: tilt-in-fwd-bl;
+  animation-duration: 0.4s;
+  animation-delay: 2.1s;
+}
+
+.page-active .p1207 {
+  top: 6.56rem;
+  left: 4.2rem;
+  width: 1.82rem;
+  height: 1.71rem;
+  animation-name: fade-in-left;
+  animation-duration: 0.4s;
+  animation-delay: 2.4s;
+}
+
+.page-active .p1211 {
+  top: 2.87rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.2s;
+  animation-delay: 0.4s;
+}
+
+.page-active .p1212 {
+  top: 4.4rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.2s;
+  animation-delay: 1.1s;
+}
+
+.page-active .p1213 {
+  top: 6.3rem;
+  animation-name: scale-in-hor-center;
+  animation-duration: 0.2s;
+  animation-delay: 1.9s;
+}
+
+.page-10 .btn-base {
+  animation-name: slide-in-bottom;
+  animation-duration: 0.3s;
+  animation-delay: 2.4s;
+}
+
+.page-end {
+  color: #228DA9;
+}
+.page-end .pend03 {
+  top: 0rem;
+  left: -0.26rem;
+  width: 8.03rem;
+  height: 12.06rem;
+}
+.page-end .pend01 {
+  top: 2.22rem;
+  left: 1.61rem;
+  width: 4.62rem;
+  height: 5.19rem;
+}
+.page-end .pend02 {
+  bottom: 0.98rem;
+  left: 2.975rem;
+  width: 1.55rem;
+  height: 0.26rem;
+}
+.page-end .back-list {
+  position: absolute;
+  top: 8.19rem;
+  left: 2.15rem;
+  width: 3.32rem;
+  height: 1.54rem;
+  z-index: 10;
+  animation: backlist 0.6s both 1.5s;
+}
+.page-end .back-list img {
+  width: 3.32rem;
+  height: 1.54rem;
+}
+
+.page-aq01, .page-aq02, .page-aq03, .page-aq04, .page-aq05, .page-aq00 {
+  background: #4EC4F9;
+  font-family: "975MaruSC-Regular";
+  color: #231815;
+}
+.page-aq01 .page-slide, .page-aq02 .page-slide, .page-aq03 .page-slide, .page-aq04 .page-slide, .page-aq05 .page-slide, .page-aq00 .page-slide {
+  color: #231815;
+}
+.page-aq01 .dtbg, .page-aq02 .dtbg, .page-aq03 .dtbg, .page-aq04 .dtbg, .page-aq05 .dtbg, .page-aq00 .dtbg {
+  top: -3.12rem;
+  left: 0rem;
+}
+.page-aq01 .aq-title, .page-aq02 .aq-title, .page-aq03 .aq-title, .page-aq04 .aq-title, .page-aq05 .aq-title, .page-aq00 .aq-title {
+  position: relative;
+  margin-top: 2.38rem;
+  margin-left: 1rem;
+  font-size: 0.3rem;
+  line-height: 1.3;
+  z-index: 5;
+  width: 5.5rem;
+  text-align: justify;
+}
+.page-aq01 .dtx, .page-aq02 .dtx, .page-aq03 .dtx, .page-aq04 .dtx, .page-aq05 .dtx, .page-aq00 .dtx {
+  position: relative;
+  margin-top: 0.2rem;
+  margin-left: 1rem;
+  z-index: 7;
+}
+.page-aq01 .aq-item-num, .page-aq02 .aq-item-num, .page-aq03 .aq-item-num, .page-aq04 .aq-item-num, .page-aq05 .aq-item-num, .page-aq00 .aq-item-num {
+  position: absolute;
+  top: 1.65rem;
+  left: 0.98rem;
+  font-size: 0.28rem;
+  z-index: 5;
+  width: 4.88rem;
+  color: #231815;
+}
+.page-aq01 .aq-item-num strong, .page-aq02 .aq-item-num strong, .page-aq03 .aq-item-num strong, .page-aq04 .aq-item-num strong, .page-aq05 .aq-item-num strong, .page-aq00 .aq-item-num strong {
+  font-size: 0.44rem;
+  color: #E73028;
+}
+.page-aq01 .dtcate, .page-aq02 .dtcate, .page-aq03 .dtcate, .page-aq04 .dtcate, .page-aq05 .dtcate, .page-aq00 .dtcate {
+  position: absolute;
+  top: 1.78rem;
+  left: 5.6rem;
+}
+.page-aq01 .dtx label, .page-aq02 .dtx label, .page-aq03 .dtx label, .page-aq04 .dtx label, .page-aq05 .dtx label, .page-aq00 .dtx label {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  background-size: 100% 100%;
+  width: 5.4rem;
+  min-height: 0.4rem;
+  font-size: 0.3rem;
+  margin-bottom: 0.2rem;
+}
+.page-aq01 .dtx label p, .page-aq02 .dtx label p, .page-aq03 .dtx label p, .page-aq04 .dtx label p, .page-aq05 .dtx label p, .page-aq00 .dtx label p {
+  display: inline-block;
+  text-align: justify;
+  margin-left: 0.1rem;
+}
+.page-aq01 .dtx label input, .page-aq02 .dtx label input, .page-aq03 .dtx label input, .page-aq04 .dtx label input, .page-aq05 .dtx label input, .page-aq00 .dtx label input {
+  flex-shrink: 0;
+  width: 0.3rem;
+  height: 0.3rem;
+  align-self: center;
+}
+.page-aq01 .dtx label span, .page-aq02 .dtx label span, .page-aq03 .dtx label span, .page-aq04 .dtx label span, .page-aq05 .dtx label span, .page-aq00 .dtx label span {
+  position: absolute;
+  background-size: 100% 100%;
+}
+.page-aq01 .btn-at, .page-aq02 .btn-at, .page-aq03 .btn-at, .page-aq04 .btn-at, .page-aq05 .btn-at, .page-aq00 .btn-at {
+  display: none;
+  z-index: 9;
+}
+.page-aq01 .dtbg2, .page-aq02 .dtbg2, .page-aq03 .dtbg2, .page-aq04 .dtbg2, .page-aq05 .dtbg2, .page-aq00 .dtbg2 {
+  top: -3.12rem;
+  left: 0rem;
+  display: none;
+  z-index: 9;
+}
+
+.atbg {
+  top: 2.5rem;
+  scale: 1.2;
+  display: none;
+  animation: scale-up-bottom 0.8s both 0.2s;
+  z-index: 9;
+}
+
+.pageaqactive {
+  animation: fade-in 0.6s both 0.1s;
+}
+
+@keyframes scale-up-bottom {
+  0% {
+    -webkit-transform: scale(0.7);
+    transform: scale(0.7);
+    -webkit-transform-origin: 50% 100%;
+    transform-origin: 50% 100%;
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    -webkit-transform-origin: 50% 100%;
+    transform-origin: 50% 100%;
+    opacity: 1;
+  }
+}
+.page-af00,
+.page-af01,
+.page-af02,
+.page-af03,
+.page-af04,
+.page-af05 {
+  background: #4EC4F9;
+  font-family: "975MaruSC-Regular";
+  color: #231815;
+}
+.page-af00 .dtbg,
+.page-af01 .dtbg,
+.page-af02 .dtbg,
+.page-af03 .dtbg,
+.page-af04 .dtbg,
+.page-af05 .dtbg {
+  top: -3.12rem;
+  left: 0rem;
+}
+.page-af00 .aq-title,
+.page-af01 .aq-title,
+.page-af02 .aq-title,
+.page-af03 .aq-title,
+.page-af04 .aq-title,
+.page-af05 .aq-title {
+  position: relative;
+  margin-top: 2.38rem;
+  margin-left: 1rem;
+  font-size: 0.3rem;
+  line-height: 1.3;
+  z-index: 5;
+  width: 5.5rem;
+  text-align: justify;
+}
+.page-af00 .aq-item-num,
+.page-af01 .aq-item-num,
+.page-af02 .aq-item-num,
+.page-af03 .aq-item-num,
+.page-af04 .aq-item-num,
+.page-af05 .aq-item-num {
+  position: absolute;
+  top: 1.65rem;
+  left: 0.98rem;
+  font-size: 0.28rem;
+  z-index: 5;
+  width: 4.88rem;
+  color: #231815;
+}
+.page-af00 .aq-item-num strong,
+.page-af01 .aq-item-num strong,
+.page-af02 .aq-item-num strong,
+.page-af03 .aq-item-num strong,
+.page-af04 .aq-item-num strong,
+.page-af05 .aq-item-num strong {
+  font-size: 0.44rem;
+  color: #E73028;
+}
+.page-af00 .dtcate,
+.page-af01 .dtcate,
+.page-af02 .dtcate,
+.page-af03 .dtcate,
+.page-af04 .dtcate,
+.page-af05 .dtcate {
+  position: absolute;
+  top: 1.78rem;
+  left: 5.6rem;
+}
+.page-af00 .aq-analysis,
+.page-af01 .aq-analysis,
+.page-af02 .aq-analysis,
+.page-af03 .aq-analysis,
+.page-af04 .aq-analysis,
+.page-af05 .aq-analysis {
+  position: relative;
+  margin-top: 1.7rem;
+  margin-left: 1rem;
+  font-size: 0.3rem;
+  line-height: 1.3;
+  z-index: 5;
+  width: 5.5rem;
+  text-align: justify;
+  color: #6676C6;
+}
+.page-af00 .afbg,
+.page-af01 .afbg,
+.page-af02 .afbg,
+.page-af03 .afbg,
+.page-af04 .afbg,
+.page-af05 .afbg {
+  top: -3.12rem;
+  left: 0rem;
+}
+
+.btn-aq-item {
+  bottom: 1.85rem;
+  left: 2.76rem;
+  width: 1.97rem;
+  height: 0.52rem;
+  display: block;
+  position: absolute;
+  z-index: 7;
+}
+
+.btn-aq-item img {
+  width: 1.97rem;
+  height: 0.52rem;
+  display: block;
+}
+
+@keyframes backlist {
+  0% {
+    -webkit-transform: translateY(300px);
+    transform: translateY(300px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes scale-up-bottom {
+  0% {
+    -webkit-transform: scale(0.5);
+    transform: scale(0.5);
+    -webkit-transform-origin: 50% 100%;
+    transform-origin: 50% 100%;
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    -webkit-transform-origin: 50% 100%;
+    transform-origin: 50% 100%;
+    opacity: 1;
+  }
+}
+@keyframes fade-in-fwd {
+  0% {
+    -webkit-transform: translateZ(-80px);
+    transform: translateZ(-80px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    opacity: 1;
+  }
+}
+@keyframes scale-up-center {
+  0% {
+    -webkit-transform: scale(0.5);
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*# sourceMappingURL=A10007.css.map */
