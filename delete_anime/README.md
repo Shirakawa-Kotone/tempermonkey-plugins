@@ -1,6 +1,13 @@
-# 微伴 · 禁用动画/等待
+# 微伴 · 一键完成（动画禁用 + 视频跳过 + 自动翻页）
 
-针对 `weiban.mycourse.cn` 的油猴脚本。
+针对 `weiban.mycourse.cn` / `mcwk.mycourse.cn` 的全功能油猴脚本。
+
+## 功能
+
+- **禁用动画**：CSS !important 覆盖 + @keyframes 篡改，杀掉所有渐入动画
+- **加速定时器**：setTimeout/setInterval >10ms 压缩到 10ms
+- **跳过音视频**：自动静音并暂停 audio/video 播放
+- **自动翻页答题**：自动检测翻页按钮，点击完成课程
 
 ## 原理
 
@@ -15,7 +22,7 @@
 |---|---|
 | **CSS !important** | animation-delay: 0s, animation-duration: 0.001s, .wktemp-active [class*="page-"] → opacity:1 |
 | **@keyframes 篡改** | 直接修改样式表中的所有关键帧，opacity → 1, transform → none |
-| **JS 定时器** | setTimeout/setInterval >5ms 压缩到 0~5ms |
+| **JS 定时器** | setTimeout/setInterval >10ms 压缩到 10ms |
 | **MutationObserver** | 新出现的渐入元素强制可见，触发 animationend 事件 |
 
 ## 安装

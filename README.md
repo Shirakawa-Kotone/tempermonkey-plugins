@@ -26,19 +26,12 @@
 - **匹配范围**：`basic.smartedu.cn/*`、`x-edu-pdfjs.ykt.eduyun.cn/*`
 - **文件**：`textbook/smartedu-download-pdf.user.js`
 
-### 4. 微伴 · 禁用动画/等待
+### 4. 微伴 · 一键完成（动画禁用 + 视频跳过 + 自动翻页）
 
-针对 `weiban.mycourse.cn` 的油猴脚本，禁用繁冗的 CSS 渐入动画和 JS 等待，使课程页面瞬间加载完成。
+针对 `weiban.mycourse.cn` / `mcwk.mycourse.cn` 的全功能油猴脚本。自动禁用 CSS 动画、压缩 JS 定时器、跳过音视频，并自动翻页答题完成课程。
 
 - **匹配范围**：`*://weiban.mycourse.cn/*`、`*://mcwk.mycourse.cn/*`
 - **文件**：`delete_anime/weiban-kill-wait.user.js`
-
-### 5. 微伴 · 一键自动完成
-
-在课程页面控制台粘贴运行，自动答题翻页直至课程完成（需配合禁用动画脚本使用）。
-
-- **用法**：F12 → Console → 粘贴脚本内容 → 回车
-- **文件**：`delete_anime/weiban-auto-complete.js`
 
 ## 安装方式
 
@@ -53,7 +46,7 @@
 | AI Sidebar Assistant | [安装](https://github.com/Shirakawa-Kotone/tempermonkey-plugins/raw/main/ai-sidebar/ai-sidebar-assistant.user.js) |
 | QR Code Decoder | [安装](https://github.com/Shirakawa-Kotone/tempermonkey-plugins/raw/main/qrDecoder/qr-decoder.user.js) |
 | smartedu.cn PDF 下载器 | [安装](https://github.com/Shirakawa-Kotone/tempermonkey-plugins/raw/main/textbook/smartedu-download-pdf.user.js) |
-| 微伴 · 禁用动画 | [安装](https://github.com/Shirakawa-Kotone/tempermonkey-plugins/raw/main/delete_anime/weiban-kill-wait.user.js) |
+| 微伴 · 一键完成 | [安装](https://github.com/Shirakawa-Kotone/tempermonkey-plugins/raw/main/delete_anime/weiban-kill-wait.user.js) |
 
 ### 方式二：手动安装
 
